@@ -13,7 +13,7 @@
 <body>
 
     <!-- Cabeçalho será carregado dinamicamente -->
-    <header id="cabecalho"></header>
+    <header id="header"></header>
 
     <main class="main-content">
         <div class="carousel-container">
@@ -111,10 +111,10 @@
     <script src="carrossel.js" defer></script>
     <script>
         // Carrega cabeçalho e rodapé dinamicamente
-        fetch('cabecalho.php')
+        fetch('header.php')
             .then(res => res.text())
             .then(data => {
-                document.getElementById('cabecalho').innerHTML = data;
+                document.getElementById('header').innerHTML = data;
             })
             .catch(err => console.error('Erro ao carregar cabeçalho:', err));
 

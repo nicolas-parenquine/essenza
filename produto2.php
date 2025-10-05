@@ -11,7 +11,7 @@
 
 <body>
     <!-- Header -->
-    <div id="cabecalho"></div>
+    <div id="header"></div>
 
     <main class="product-main-content">
         <div class="product-image-section">
@@ -38,10 +38,10 @@
 
     <!-- Script para carregar header e footer -->
     <script>
-        fetch('cabecalho.php')
+        fetch('header.php')
             .then(res => res.text())
             .then(data => {
-                document.getElementById('cabecalho').innerHTML = data;
+                document.getElementById('header').innerHTML = data;
             })
             .catch(err => console.error('Erro ao carregar cabeçalho:', err));
 

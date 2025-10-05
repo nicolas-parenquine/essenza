@@ -1,8 +1,8 @@
 // carrega cabeçalho e rodapé
-fetch('cabecalho.php')
+fetch('header.php')
     .then(res => res.text())
     .then(data => {
-        document.getElementById('cabecalho').innerHTML = data;
+        document.getElementById('header').innerHTML = data;
     });
 
 fetch('rodape.php')

@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <div id="cabecalho"></div>
+    <div id="header"></div>
 
     <main class="container main-content">
         <section class="left">
@@ -24,7 +24,7 @@
                 <h2>Criar conta</h2>
                 <p>Acesse sua conta para acompanhar pedidos e novidades.</p>
 
-                <form method="POST" action="">
+                <form method="POST" action="logar.php">
 
                     <label for="nome">Nome</label><br>
                     <input type="text" name="nome" id="nome" required><br>
@@ -40,33 +40,6 @@
 
                     <button type="submit" class="login-btn">CRIAR</button>
                 </form>
-                
-<?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    include "conexao.php";
-
-    $nome     = $_POST['nome'];
-    $email    = $_POST['email'];
-    $telefone = $_POST['telefone'];
-    $senha    = password_hash($_POST['senha'], PASSWORD_DEFAULT); // criptografa a senha
-
-    // Preparar query segura
-    $stmt = mysqli_prepare($con, "INSERT INTO usuarios (nome, email, telefone, senha) VALUES (?, ?, ?, ?)");
-    mysqli_stmt_bind_param($stmt, "ssss", $nome, $email, $telefone, $senha);
-
-    if (mysqli_stmt_execute($stmt)) {
-        // Redireciona após cadastro
-        header("Location: index.php");
-        exit();
-    } else {
-        echo "<p style='color:red;'>Erro ao cadastrar: " . mysqli_error($con) . "</p>";
-    }
-
-    mysqli_stmt_close($stmt);
-    mysqli_close($con);
-}
-?>
-
             </div>
         </section>
     </main>
@@ -74,10 +47,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div id="rodape"></div>
 
     <script>
-        fetch('cabecalho.php')
+        fetch('header.php')
             .then(res => res.text())
             .then(data => {
-                document.getElementById('cabecalho').innerHTML = data;
+                document.getElementById('header').innerHTML = data;
             })
             .catch(err => console.error('Erro ao carregar cabeĆ§alho:', err));
 
